@@ -1,0 +1,61 @@
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: #f5f4f0; color: #25231f; font: 14px/1.5 system-ui, sans-serif; }
+a { color: #345f81; text-underline-offset: 3px; }
+a:hover { color: #173c59; }
+button, input { font: inherit; }
+button, a, input { touch-action: manipulation; }
+:focus-visible { outline: 2px solid #345f81; outline-offset: 4px; }
+[hidden] { display: none !important; }
+.toolbar { display: flex; gap: 24px; padding: 14px 24px; background: white; border-bottom: 1px solid #dcd9d4; }
+.toolbar a { text-decoration: none; }
+.toolbar [aria-current] { color: #25231f; font-weight: 650; }
+main { max-width: 1000px; margin: 0 auto; padding: 32px 24px 64px; }
+h1 { margin: 0; font-size: clamp(26px, 5vw, 36px); line-height: 1.2; overflow-wrap: anywhere; }
+h2 { font-size: 17px; margin: 0; }
+.muted { color: #6d6862; }
+.eyebrow { color: #6d6862; font-size: 12px; margin: 0 0 6px; }
+.search-label { display: block; font-size: 13px; font-weight: 600; margin: 22px 0 6px; }
+input[type="search"] { width: min(100%, 440px); border: 1px solid #c8c3bb; border-radius: 6px; padding: 10px 12px; background: white; color: inherit; }
+input[type="checkbox"] { accent-color: #345f81; }
+.person-list, .hierarchy-list { list-style: none; padding: 0; }
+.hierarchy-list { margin: 12px 0; }
+.hierarchy-list li { margin: 4px 0; }
+.hierarchy-list summary { cursor: pointer; padding: 7px 10px; border-radius: 5px; }
+.hierarchy-list summary:hover { background: #ebe8e1; }
+.hierarchy-list a { display: inline-block; padding: 4px 0; overflow-wrap: anywhere; }
+.hierarchy-list > li > a { margin-left: 28px; padding: 7px 10px; }
+.hierarchy-list .hierarchy-list { margin: 0 0 8px 20px; padding-left: 12px; border-left: 1px solid #c8c3bb; }
+.branch-count { color: #6d6862; font-size: 12px; }
+#breadcrumbs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; color: #6d6862; }
+.place-heading { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+.button { display: inline-block; padding: 9px 14px; border: 1px solid #c8c3bb; border-radius: 6px; background: white; color: #345f81; text-decoration: none; cursor: pointer; }
+.button:hover { background: #f0eee9; }
+.children-section { margin: 28px 0; }
+.map-section { margin-top: 28px; border-top: 1px solid #dcd9d4; padding-top: 24px; }
+#places-map { height: 380px; width: 100%; border: 1px solid #c8c3bb; border-radius: 8px; background: #e8e5de; z-index: 0; }
+.place-marker { display: grid; place-items: center; }
+.place-marker span { display: block; width: 14px; height: 14px; border-radius: 50%; border: 2px solid white; background: #345f81; box-shadow: 0 1px 5px #0006; }
+.place-marker.is-selected span { width: 20px; height: 20px; background: #a74d24; }
+.place-marker:focus-visible { outline: 3px solid #345f81; border-radius: 50%; }
+.people-section { margin-top: 32px; border-top: 1px solid #dcd9d4; padding-top: 24px; }
+.people-heading { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+.people-heading label { color: #6d6862; font-size: 12px; }
+.kind-filters { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 18px; }
+.kind-filters button { cursor: pointer; padding: 8px 12px; border: 1px solid #c8c3bb; border-radius: 6px; background: white; color: #544f48; }
+.kind-filters button[aria-pressed="true"] { background: #345f81; border-color: #345f81; color: white; }
+#kind-description { font-size: 13px; }
+.person-list { background: white; border-radius: 8px; border: 1px solid #dfdbd4; overflow: hidden; }
+.person-list:empty { display: none; }
+.person-list li + li { border-top: 1px solid #eeeae3; }
+.person-list a { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; padding: 13px 16px; text-decoration: none; }
+.person-list a:hover { background: #f5f7f8; }
+.person-list small { display: block; color: #6d6862; font-size: 12px; }
+.person-list .person-id { white-space: nowrap; color: #6d6862; font-size: 12px; }
+@media (max-width: 600px) {
+  main { padding: 24px 16px 48px; }
+  .toolbar { padding: 12px 16px; gap: 20px; }
+  .place-heading { align-items: flex-start; flex-direction: column; gap: 14px; }
+  #breadcrumbs { margin-bottom: 22px; }
+  .kind-filters button { padding: 9px 10px; }
+  #places-map { height: 300px; }
+}

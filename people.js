@@ -85,7 +85,16 @@ function appendNextPage() {
     row.appendChild(createCell(person.birth, 'date-cell'));
     row.appendChild(createCell(person.marriage, 'date-cell'));
     row.appendChild(createCell(person.death, 'date-cell'));
-    row.appendChild(createCell(person.place));
+    const placeCell = createCell('');
+    if (person.place) {
+      const placeLink = document.createElement('a');
+      placeLink.className = 'place-link';
+      placeLink.href = `places.html?person=${person.id}`;
+      placeLink.textContent = person.place;
+      placeLink.title = 'Іерархія месца і звязаныя асобы';
+      placeCell.appendChild(placeLink);
+    }
+    row.appendChild(placeCell);
 
     const idCell = createCell('', 'id-cell');
     const link = document.createElement('a');

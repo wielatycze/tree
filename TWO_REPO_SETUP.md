@@ -30,7 +30,9 @@ The build should generate a `dist/` directory containing only:
 
 - `index.html`
 - `people.html`
+- `places.html`
 - production CSS
+- `vendor/leaflet/` browser assets and license
 - bundled or minified browser JavaScript, without source maps
 - the JSON files under `data/` that the browser fetches
 - `.nojekyll`
@@ -40,6 +42,7 @@ Never publish:
 
 - `data/tree.sqlite3`
 - `export.py`
+- `export_places.py`
 - `test/`
 - source maps (`*.map`)
 - `.git/` or `.github/` from the private repository
@@ -146,7 +149,7 @@ files manually after the workflow owns it.
 4. Inspect the public repository before opening the site.
 5. Verify that only deployment files are present and that the SQLite database,
    tests, exporter, source maps, and private workflow are absent.
-6. Open both `index.html` and `people.html` through the Pages URL.
+6. Open `index.html`, `people.html`, and `places.html` through the Pages URL.
 7. Test tree modes, search, comparison URLs, generation limits, relationship
    labels, and marriage dates.
 
@@ -180,7 +183,7 @@ Safety rules:
   repository.
 - Do not change git remotes.
 - Do not request, print, read, or store a token in the workspace.
-- Do not publish data/tree.sqlite3, tests, export.py, source maps, source-only
+- Do not publish data/tree.sqlite3, tests, export.py, export_places.py, source maps, source-only
   documentation, package caches, or private workflows.
 - Do not remove existing application behavior or alter public URLs.
 - Preserve the current relative-path behavior required by a /tree/ project site.
@@ -198,7 +201,7 @@ Implementation requirements:
 6. Add an automated artifact test that fails if `dist/` contains the SQLite
    database, test files, Python files, source maps, secrets, or unexpected files.
 7. Run the existing test suite against source code.
-8. Serve `dist/` locally and verify index.html and people.html, JSON loading, tree
+8. Serve `dist/` locally and verify index.html, people.html, and places.html, JSON loading, tree
    navigation, ancestors/descendants modes, comparison URLs, search, relationship
    labels, generation lines, and marriage dates.
 9. Add `.github/workflows/publish.yml` using the workflow shape documented in
@@ -262,6 +265,7 @@ jobs:
         run: |
           test -f dist/index.html
           test -f dist/people.html
+          test -f dist/places.html
           test ! -e dist/data/tree.sqlite3
           if find dist -type f \( -name '*.map' -o -name '*.py' -o -name '*.sqlite3' -o -name '.env*' \) -print -quit | grep -q .; then
             echo 'Forbidden file found in dist/' >&2

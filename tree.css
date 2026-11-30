@@ -537,11 +537,15 @@ svg.connectors {
   margin-top: 2px;
 }
 .node-place {
+  display: block;
   font-size: 11px;
-  color: #999;
+  color: #526e82;
   font-style: italic;
   margin-top: 1px;
+  text-decoration: underline dotted;
+  text-underline-offset: 2px;
 }
+.node-place:hover { color: #254f70; }
 .node-num {
   display: inline-block;
   font-size: 10px;

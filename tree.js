@@ -679,7 +679,12 @@ function createNode(person, x, y, isRoot = false, relationship = null) {
   div.dataset.id = person.id;
   div.appendChild(createTextElement('div', 'node-name', name));
   if (dates) div.appendChild(createTextElement('div', 'node-dates', dates));
-  if (person.place) div.appendChild(createTextElement('div', 'node-place', person.place));
+  if (person.place) {
+    const placeLink = createTextElement('a', 'node-place', person.place);
+    placeLink.href = `places.html?person=${person.id}`;
+    placeLink.title = 'Іерархія месца і звязаныя асобы';
+    div.appendChild(placeLink);
+  }
   if (person.num != null) {
     const documentsLink = createTextElement('a', 'node-num', `#${person.num}`);
     documentsLink.href = getDocumentsUrl(person);
@@ -691,11 +696,11 @@ function createNode(person, x, y, isRoot = false, relationship = null) {
     div.appendChild(createTextElement('div', 'node-relation', relationship));
   }
   div.addEventListener('click', event => {
-    if (event.target.closest && event.target.closest('.node-num')) return;
+    if (event.target.closest && event.target.closest('a')) return;
     showDetailPanel(person, div);
   });
   div.addEventListener('contextmenu', event => {
-    if (event.target.closest && event.target.closest('.node-num')) return;
+    if (event.target.closest && event.target.closest('a')) return;
     event.preventDefault();
     showPersonContextMenu(person, event.clientX, event.clientY);
   });
@@ -1250,6 +1255,11 @@ function showDetailPanel(person, node) {
 
   const nav = document.getElementById('detail-nav');
   nav.innerHTML = '';
+  if (person.place) {
+    const placeLink = createTextElement('a', 'nav-btn', `${person.place}: месца і асобы →`);
+    placeLink.href = `places.html?person=${person.id}`;
+    nav.appendChild(placeLink);
+  }
   if (currentComparison || person.id !== currentRootId) {
     const btn = document.createElement('button');
     btn.className = 'nav-btn';

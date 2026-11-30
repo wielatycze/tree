@@ -4,6 +4,7 @@ Reads the SQLite database and writes JSON files to data/
 Run: python3 export.py
 """
 import sqlite3, json, os, sys
+from export_places import build_place_details
 
 DB_PATH = os.environ.get('DB_PATH', 'data/tree.sqlite3')
 OUT_DIR  = os.environ.get('OUT_DIR',  'data')
@@ -144,6 +145,7 @@ cur.execute('SELECT rec_id, vstr FROM ValuesStr WHERE rec_table=14')
 place_names = {r[0]: r[1] for r in cur.fetchall()}
 person_place = {r[0]: place_names[r[1]] for r in person_place_raw if r[1] in place_names}
 save('places', person_place)
+save('place-details', build_place_details(conn))
 
 # ── # (num) map ──────────────────────────────────────────────
 # {person_id: integer}

@@ -5,6 +5,7 @@ on:
     paths:
       - 'data/tree.sqlite3'
       - 'export.py'
+      - 'export_places.py'
   workflow_dispatch: {}
 
 permissions:

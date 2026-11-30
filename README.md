@@ -1,13 +1,14 @@
 # Вяляцічы і воласць
 
-Static genealogy browser for the Veliatychi database. It is designed for GitHub Pages and has no production dependencies or application server.
+Static genealogy browser for the Veliatychi database. It is designed for GitHub Pages and requires no application server or package installation in production.
 
 ## Pages
 
 - `index.html` renders ancestor, descendant, and common-ancestor trees.
 - `people.html` renders the searchable and sortable people directory in incremental DOM batches.
+- `places.html` browses place hierarchies and associated people. Place names in trees and the directory link here; `places.html#<place-id>` links directly to a place.
 
-Both pages fetch generated JSON from `data/`. Person URLs use a public display ID when one exists and `~<database-id>` otherwise.
+All pages fetch generated JSON from `data/`. Person URLs use a public display ID when one exists and `~<database-id>` otherwise.
 
 Examples:
 
@@ -36,7 +37,7 @@ npm ci
 npm test
 ```
 
-Serve the repository root with any static server, then open `index.html` or `people.html`. For example:
+Serve the repository root with any static server, then open `index.html`, `people.html`, or `places.html`. For example:
 
 ```bash
 python -m http.server 8000
@@ -65,6 +66,7 @@ Generated files:
 | `children.json` | Children keyed by parent |
 | `marriages.json` | Spouses, marriage dates, and couple children |
 | `places.json` | Person places |
+| `place-details.json` | Place IDs, parent hierarchy, optional coordinates, person-place IDs, and people grouped by residence or life event |
 | `nums.json` | Public display IDs |
 | `births.json` | Birth dates |
 | `deaths.json` | Death dates |
@@ -72,6 +74,12 @@ Generated files:
 Dates use compact arrays. Exact values are `[year, month, day]`; qualified values append a type (`1` approximate, `2` before, `3` after), and type `4` also appends the second `[year, month, day]` for a range.
 
 The tree page loads its independent data files concurrently and builds in-memory indexes for person and public-ID lookups. The directory keeps all searchable records in memory but renders only 200 table rows at a time.
+
+Place pages keep database place IDs distinct even when names repeat. The starting view shows only top-level places, with expandable nested branches. Search retains matching places inside their ancestor branches. People can be filtered by residence, birth, marriage, death, and burial, optionally including descendant places. Residence combines the person's residence field (`ValuesLinks`, `rec_table=13`, `f_id=63`) with residence events, counting each person once per place. Event lists contain only the event's main subjects, not parents or witnesses. Missing event records are shown as empty results.
+
+A shared map is always displayed below the hierarchy and above the people list. It keeps all coordinate-bearing places on one map; clicking a marker opens that place's hierarchy and people. Historical names are retained on the markers. There is no name lookup or geocoding. The exporter reads `ValuesCoords` records with `rec_table=14`: field `97` is latitude and field `98` is longitude (confirmed by Agelong Tree locale keys `623`/`624`). Complete, finite numeric `fcoord` pairs within geographic limits become `coordinates: [latitude, longitude]`. Missing or invalid pairs produce no marker and do not inherit a parent's position. The current database contains no coordinates; after adding them in the source application, run `python export.py` to populate the map.
+
+The map uses locally vendored [Leaflet 1.9.4](https://leafletjs.com/reference-1.9.4.html), with its license in `vendor/leaflet/LICENSE`. Modern background tiles load from OpenStreetMap with visible attribution and normal browser caching, following its [tile usage policy](https://operations.osmfoundation.org/policies/tiles/). Include `vendor/leaflet/` in static deployments. Tile failures leave hierarchy browsing and people lists available.
 
 ## Architecture
 
@@ -81,6 +89,9 @@ The tree page loads its independent data files concurrently and builds in-memory
 - `tree-layout.js` contains small shared positioning rules.
 - `people-list.js` contains pure row creation, filtering, and sorting logic.
 - `people.js` owns directory-page DOM behavior and incremental rendering.
+- `export_places.py` exports the hierarchy and event-specific associations; validate it with `python -m unittest discover -s test -p '*_test.py'`.
+- `place-data.js` contains hierarchy traversal and deduplicated person grouping; `places.js` renders the place browser and batches person results.
+- `place-map.js` owns the shared map, marker selection, and view controls.
 
 Layout modules and list transformations are kept independent of the DOM and tested directly. `test/descendant-render.integration.test.js` exercises the real generated data against the browser renderer using a lightweight DOM fixture.
 

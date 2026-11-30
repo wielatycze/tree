@@ -10,6 +10,8 @@ body {
   height: 100%;
 }
 
+.place-link { color: #345f81; text-underline-offset: 3px; }
+
 body {
   display: flex;
   flex-direction: column;
