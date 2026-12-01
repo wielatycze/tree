@@ -8,41 +8,41 @@
   <title>Месцы — Вяляцічы і воласць</title>
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="places.css">
+  <link rel="stylesheet" href="site-nav.css">
 </head>
 <body>
-  <header class="toolbar">
+  <nav class="site-nav" aria-label="Галоўная навігацыя">
     <a href="index.html">← Дрэва</a>
     <a href="people.html">Спіс асоб</a>
     <a href="places.html" aria-current="page">Месцы</a>
-  </header>
+  </nav>
   <main>
     <p id="status" role="status">Загрузка месцаў…</p>
     <section id="catalog" hidden aria-labelledby="catalog-title">
       <h1 id="catalog-title">Месцы</h1>
-      <p class="muted">Разгарніце месца, каб убачыць падпарадкаваныя яму месцы.</p>
-      <label class="search-label" for="place-search">Пошук месца</label>
-      <input id="place-search" type="search" placeholder="Назва месца або рэгіёна" autocomplete="off">
-      <p id="place-count" class="muted" aria-live="polite"></p>
+      <div class="list-tools">
+        <label class="visually-hidden" for="place-search">Пошук месца</label>
+        <input id="place-search" type="search" placeholder="Назва месца або рэгіёна" autocomplete="off">
+        <p id="place-count" class="muted" aria-live="polite"></p>
+      </div>
       <ul id="place-list" class="hierarchy-list"></ul>
     </section>
     <article id="place-detail" hidden aria-labelledby="place-title">
       <nav id="breadcrumbs" aria-label="Іерархія месца"></nav>
-      <div class="place-heading">
-        <div><p class="eyebrow">Месца</p><h1 id="place-title" tabindex="-1"></h1></div>
-      </div>
+      <h1 id="place-title" tabindex="-1"></h1>
       <section id="children-section" class="children-section" hidden aria-labelledby="children-title">
-        <h2 id="children-title">Уваходзяць у гэтае месца</h2>
+        <h2 id="children-title">Падпарадкаваныя месцы</h2>
         <ul id="child-places" class="hierarchy-list"></ul>
       </section>
     </article>
     <section id="map-section" class="map-section" hidden aria-labelledby="map-title">
       <div class="people-heading">
-        <h2 id="map-title">Карта месцаў</h2>
-        <button id="map-show-all" class="button" type="button">Усе месцы на карце</button>
+        <h2 id="map-title">Карта</h2>
+        <button id="map-show-all" class="button" type="button">Паказаць усе</button>
       </div>
       <p id="map-status" class="muted" aria-live="polite"></p>
       <div id="places-map" role="region" aria-label="Карта месцаў з вядомымі каардынатамі"></div>
-      <p id="map-error" class="muted" role="status" hidden>Не ўдалося загрузіць карту. Іерархія і спісы асоб застаюцца даступнымі.</p>
+      <p id="map-error" class="muted" role="status" hidden>Не ўдалося загрузіць карту.</p>
     </section>
     <section id="related-people" class="people-section" hidden aria-labelledby="related-title">
       <div class="people-heading">
@@ -50,10 +50,11 @@
         <label><input id="include-children" type="checkbox" checked> Уключаць падпарадкаваныя месцы</label>
       </div>
       <div id="kind-filters" class="kind-filters" role="group" aria-label="Сувязь з месцам"></div>
-      <p id="kind-description" class="muted"></p>
-      <label class="search-label" for="person-search">Пошук сярод гэтых асоб</label>
-      <input id="person-search" type="search" placeholder="Імя, прозвішча або нумар" autocomplete="off">
-      <p id="person-count" class="muted" aria-live="polite"></p>
+      <div class="list-tools">
+        <label class="visually-hidden" for="person-search">Пошук сярод гэтых асоб</label>
+        <input id="person-search" type="search" placeholder="Імя, прозвішча або нумар" autocomplete="off">
+        <p id="person-count" class="muted" aria-live="polite"></p>
+      </div>
       <ul id="person-list" class="person-list"></ul>
       <button id="show-more" class="button" type="button" hidden>Паказаць яшчэ</button>
     </section>

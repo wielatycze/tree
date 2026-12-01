@@ -7,12 +7,16 @@
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Спіс асоб — Вяляцічы і воласць</title>
   <link rel="stylesheet" href="people.css">
+  <link rel="stylesheet" href="site-nav.css">
 </head>
 <body>
+  <nav class="site-nav" aria-label="Галоўная навігацыя">
+    <a href="index.html">← Дрэва</a>
+    <a href="people.html" aria-current="page">Спіс асоб</a>
+    <a href="places.html">Месцы</a>
+  </nav>
   <header id="people-toolbar">
-    <a class="icon-button" href="index.html" aria-label="Да дрэва" title="Да дрэва">←</a>
     <h1>Спіс асоб</h1>
-    <a class="place-link" href="places.html">Месцы</a>
     <span id="people-count" aria-live="polite"></span>
     <button class="icon-button" id="clear-filters" type="button" aria-label="Ачысціць фільтры" title="Ачысціць фільтры" disabled>×</button>
   </header>

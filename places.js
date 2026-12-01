@@ -5,14 +5,6 @@ const labels = {
   all: 'Усе', residence: 'Пражывалі',
   birth: 'Нарадзіліся', marriage: 'Узялі шлюб', death: 'Памерлі', burial: 'Пахаваныя',
 };
-const descriptions = {
-  all: 'Асобы з запісанай сувяззю з гэтым месцам. Кожная асоба паказана адзін раз.',
-  residence: 'Асобы, якія пражывалі ў гэтым месцы.',
-  birth: 'Паводле месца падзеі нараджэння; бацькі і сведкі не ўключаны.',
-  marriage: 'Паводле месца заключэння шлюбу; сведкі не ўключаны.',
-  death: 'Паводле месца падзеі смерці.',
-  burial: 'Паводле месца падзеі пахавання.',
-};
 const collator = new Intl.Collator(['be', 'ru'], { sensitivity: 'base', numeric: true });
 const el = id => document.getElementById(id);
 const normalize = value => String(value).toLocaleLowerCase().replace(/\s+/g, ' ').trim();
@@ -79,10 +71,10 @@ function updateMap(place) {
   el('map-section').hidden = false;
   const mappedCount = mapPoints.length;
   el('map-status').textContent = mappedCount
-    ? `Месцаў з каардынатамі: ${mappedCount} з ${catalogEntries.length}. Націсніце на месца на карце, каб адкрыць яго.`
-    : 'Каардынаты месцаў пакуль не пазначаны. Пасля іх дадання месцы з’явяцца на гэтай карце.';
-  if (place && !mapPoints.some(point => point.id === selectedId)) {
-    el('map-status').textContent += ` Для месца «${place.name}» каардынаты не пазначаны.`;
+    ? `Месцаў на карце: ${mappedCount} з ${catalogEntries.length}.`
+    : 'Каардынаты месцаў пакуль не пазначаны.';
+  if (mappedCount && place && !mapPoints.some(point => point.id === selectedId)) {
+    el('map-status').textContent += ' Для выбранага месца няма каардынат.';
   }
   if (!mapAttempted) {
     mapAttempted = true;
@@ -128,7 +120,6 @@ function renderPeople() {
   el('person-count').textContent = filteredPeople.length
     ? `Асоб: ${filteredPeople.length.toLocaleString('be-BY')}`
     : query ? 'Нічога не знойдзена.' : 'У базе няма запісаў для гэтага віду сувязі.';
-  el('kind-description').textContent = descriptions[selectedKind];
   el('person-list').replaceChildren();
   renderedCount = 0;
   appendPeople();
