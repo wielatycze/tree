@@ -371,6 +371,7 @@ async function renderTreeFixture(
     treeDocuments: elementById('tree-documents'),
     treeCount: elementById('tree-count'),
     detailNav: elementById('detail-nav'),
+    detailInfo: elementById('detail-info'),
     searchInput: elementById('search-input'),
     searchResults: elementById('search-results'),
     findPersonMatches: context.findPersonMatches,
@@ -906,21 +907,24 @@ describe('Descendant mode real render', function() {
 
     fixture.showDetailPanel(fixture.buildPerson(1), null);
     assert.ok(!fixture.detailNav.children.some(child => child.className.includes('documents-link')));
-    assert.strictEqual(fixture.detailNav.children[0].href, 'places.html?person=1');
+    assert.strictEqual(fixture.detailNav.children.length, 0);
+    const placeLink = fixture.detailInfo.children.find(child => child.className === 'detail-place');
+    assert.strictEqual(placeLink.href, 'places.html?person=1');
+    assert.strictEqual(placeLink.textContent, fixture.buildPerson(1).place);
   });
 
-  it('links leaf place names to their hierarchy without opening person controls', async function() {
+  it('shows plain place text on tree cards and links it in the detail panel', async function() {
     const fixture = await renderTreeFixture(1467);
     const person = fixture.buildPerson(1467);
     const card = fixture.createNode(person, 0, 0);
     const place = card.children.find(child => child.className === 'node-place');
-    assert.strictEqual(place.tag, 'a');
+    assert.strictEqual(place.tag, 'div');
     assert.strictEqual(place.textContent, person.place);
-    assert.strictEqual(place.href, 'places.html?person=1467');
-    const target = { closest: selector => selector === 'a' ? place : null };
-    card.dispatchEvent({ type: 'click', target });
-    assert.strictEqual(fixture.detailNav.children.length, 0);
-    card.dispatchEvent({ type: 'contextmenu', target, preventDefault() { assert.fail('place links should retain their browser context menu'); } });
+    assert.strictEqual(place.href, undefined);
+    card.dispatchEvent({ type: 'click', target: place });
+    const detailPlace = fixture.detailInfo.children.find(child => child.className === 'detail-place');
+    assert.strictEqual(detailPlace.textContent, person.place);
+    assert.strictEqual(detailPlace.href, 'places.html?person=1467');
   });
 
   it('keeps internal data filenames out of the loading message', async function() {

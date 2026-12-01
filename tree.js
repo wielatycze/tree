@@ -679,12 +679,7 @@ function createNode(person, x, y, isRoot = false, relationship = null) {
   div.dataset.id = person.id;
   div.appendChild(createTextElement('div', 'node-name', name));
   if (dates) div.appendChild(createTextElement('div', 'node-dates', dates));
-  if (person.place) {
-    const placeLink = createTextElement('a', 'node-place', person.place);
-    placeLink.href = `places.html?person=${person.id}`;
-    placeLink.title = 'Іерархія месца і звязаныя асобы';
-    div.appendChild(placeLink);
-  }
+  if (person.place) div.appendChild(createTextElement('div', 'node-place', person.place));
   if (person.num != null) {
     const documentsLink = createTextElement('a', 'node-num', `#${person.num}`);
     documentsLink.href = getDocumentsUrl(person);
@@ -1249,17 +1244,21 @@ function showDetailPanel(person, node) {
   const infoParts = [];
   if (person.birth) infoParts.push(`Нар.: ${formatDate(person.birth)}`);
   if (person.death) infoParts.push(`Пам.: ${formatDate(person.death)}`);
-  if (person.place) infoParts.push(person.place);
+  if (person.place) {
+    const placeLink = createTextElement('a', 'detail-place', person.place);
+    placeLink.href = `places.html?person=${person.id}`;
+    infoParts.push(placeLink);
+  }
   if (person.num != null) infoParts.push(`#${person.num}`);
-  document.getElementById('detail-info').textContent = infoParts.join('  ·  ');
+  const info = document.getElementById('detail-info');
+  info.innerHTML = '';
+  infoParts.forEach((part, index) => {
+    if (index) info.appendChild(createTextElement('span', '', '  ·  '));
+    info.appendChild(typeof part === 'string' ? createTextElement('span', '', part) : part);
+  });
 
   const nav = document.getElementById('detail-nav');
   nav.innerHTML = '';
-  if (person.place) {
-    const placeLink = createTextElement('a', 'nav-btn', `${person.place}: месца і асобы →`);
-    placeLink.href = `places.html?person=${person.id}`;
-    nav.appendChild(placeLink);
-  }
   if (currentComparison || person.id !== currentRootId) {
     const btn = document.createElement('button');
     btn.className = 'nav-btn';

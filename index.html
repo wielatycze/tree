@@ -21,25 +21,26 @@
   </div>
 
   <div id="toolbar">
-    <a class="btn helper-page-link" href="people.html" aria-label="Спіс асоб" data-tooltip="Спіс асоб">
-      <span aria-hidden="true">☷</span>
-    </a>
-    <a class="btn helper-page-link" href="places.html" aria-label="Месцы" data-tooltip="Месцы">
-      <span aria-hidden="true">⌖</span>
-    </a>
-    <h1>Вяляцічы і воласць</h1>
-    <div id="search-wrap">
-      <input id="search-input" placeholder="Пошук" aria-label="Пошук" autocomplete="off">
-      <div id="search-results" style="display:none"></div>
+    <div class="tree-toolbar-main">
+      <nav class="tree-page-links" aria-label="Галоўная навігацыя">
+        <a class="btn helper-page-link" href="people.html" aria-label="Спіс асоб" data-tooltip="Спіс асоб">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M9 5h12M9 12h12M9 19h12M3 5h1M3 12h1M3 19h1"/>
+          </svg>
+        </a>
+        <a class="btn helper-page-link" href="places.html" aria-label="Месцы" data-tooltip="Месцы">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3Z M9 3v15M15 6v15"/>
+          </svg>
+        </a>
+      </nav>
+      <h1>Вяляцічы і воласць</h1>
+      <div id="search-wrap">
+        <input id="search-input" placeholder="Пошук" aria-label="Пошук" autocomplete="off">
+        <div id="search-results" style="display:none"></div>
+      </div>
     </div>
-    <label class="ancestors-only-option" id="tree-mode-control">
-      <input id="ancestors-only-toggle" type="checkbox">
-      <span>Толькі продкі</span>
-    </label>
-    <div id="comparison-pick-status" style="display:none" aria-live="polite">
-      <span id="comparison-pick-name"></span>
-      <button id="comparison-pick-clear" type="button" aria-label="Скасаваць выбар" title="Скасаваць выбар">×</button>
-    </div>
+    <div class="tree-toolbar-controls" role="group" aria-label="Кіраванне дрэвам">
     <details class="tree-view-options" id="tree-view-options-control">
       <summary>Выгляд</summary>
       <div class="tree-view-options-menu">
@@ -57,6 +58,14 @@
         </label>
       </div>
     </details>
+    <label class="ancestors-only-option" id="tree-mode-control">
+      <input id="ancestors-only-toggle" type="checkbox">
+      <span>Толькі продкі</span>
+    </label>
+    <div id="comparison-pick-status" style="display:none" aria-live="polite">
+      <span id="comparison-pick-name"></span>
+      <button id="comparison-pick-clear" type="button" aria-label="Скасаваць выбар" title="Скасаваць выбар">×</button>
+    </div>
     <div class="generation-limit" id="descendant-limit-control" style="display:none" role="group" aria-label="Ліміт пакаленняў нашчадкаў">
       <span>Пакаленні</span>
       <div class="generation-limit-options" id="descendant-limit-options"></div>
@@ -66,6 +75,7 @@
       <span id="crumb"></span>
       <a class="btn documents-link tree-documents-link" id="tree-documents"
          aria-label="Дакументы" data-tooltip="Дакументы"><span aria-hidden="true">📚</span></a>
+    </div>
     </div>
   </div>
 

@@ -115,7 +115,7 @@ describe('UI layout', function() {
     const peopleCss = fs.readFileSync(path.join(process.cwd(), 'people.css'), 'utf8');
 
     assert.match(treeHtml, /class="btn helper-page-link"[^>]*href="people\.html"[^>]*aria-label="Спіс асоб"/);
-    assert.match(treeHtml, /<div id="toolbar">\s*<a class="btn helper-page-link"[\s\S]*?<\/a>\s*<h1>Вяляцічы і воласць<\/h1>/);
+    assert.match(treeHtml, /class="tree-toolbar-main"[\s\S]*class="tree-page-links"[\s\S]*<h1>Вяляцічы і воласць<\/h1>[\s\S]*class="tree-toolbar-controls"/);
     assert.match(peopleHtml, /<table id="people-table">/);
     assert.match(peopleHtml, /http-equiv="Content-Security-Policy"/);
     assert.match(peopleHtml, /data-sort="birth"[\s\S]*data-sort="marriage"[\s\S]*data-sort="death"/);
