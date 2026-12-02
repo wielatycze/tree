@@ -671,10 +671,21 @@ svg.connectors {
 }
 .detail-place:hover { color: #173c59; }
 #detail-notes {
-  margin-top: 8px;
+  margin-top: 10px;
+  padding: 9px 12px;
+  border-left: 3px solid #b5b0a8;
+  background: #f5f4f0;
   font-size: 13px;
   line-height: 1.5;
   color: #444;
+}
+#detail-notes-title {
+  margin-bottom: 5px;
+  font-size: 14px;
+  font-weight: 650;
+  color: #333;
+}
+#detail-notes-text {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }

@@ -1260,7 +1260,7 @@ function showDetailPanel(person, node) {
   });
 
   const notes = document.getElementById('detail-notes');
-  notes.textContent = person.notes || '';
+  document.getElementById('detail-notes-text').textContent = person.notes || '';
   notes.hidden = !person.notes;
 
   const nav = document.getElementById('detail-nav');

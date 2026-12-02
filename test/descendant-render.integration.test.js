@@ -373,6 +373,7 @@ async function renderTreeFixture(
     detailNav: elementById('detail-nav'),
     detailInfo: elementById('detail-info'),
     detailNotes: elementById('detail-notes'),
+    detailNotesText: elementById('detail-notes-text'),
     detailPanel: elementById('detail-panel'),
     searchInput: elementById('search-input'),
     searchResults: elementById('search-results'),
@@ -934,11 +935,11 @@ describe('Descendant mode real render', function() {
     const person = fixture.buildPerson(531);
     assert.ok(person.notes.length > 150, 'full text must exceed the SQLite preview');
     fixture.showDetailPanel(person, null);
-    assert.strictEqual(fixture.detailNotes.textContent, person.notes);
+    assert.strictEqual(fixture.detailNotesText.textContent, person.notes);
     assert.strictEqual(fixture.detailNotes.hidden, false);
     fixture.detailPanel.scrollTop = 200;
     fixture.showDetailPanel({ ...person, notes: '' }, null);
-    assert.strictEqual(fixture.detailNotes.textContent, '');
+    assert.strictEqual(fixture.detailNotesText.textContent, '');
     assert.strictEqual(fixture.detailNotes.hidden, true);
     assert.strictEqual(fixture.detailPanel.scrollTop, 0);
   });
@@ -947,9 +948,9 @@ describe('Descendant mode real render', function() {
     const fixture = await renderTreeFixture(1);
     const note = 'Першы радок\n\n<img src=x onerror=alert(1)>\nАпошні радок';
     fixture.showDetailPanel({ ...fixture.buildPerson(1), notes: note }, null);
-    assert.strictEqual(fixture.detailNotes.textContent, note);
-    assert.strictEqual(fixture.detailNotes.children.length, 0);
-    assert.strictEqual(fixture.detailNotes.innerHTML, '');
+    assert.strictEqual(fixture.detailNotesText.textContent, note);
+    assert.strictEqual(fixture.detailNotesText.children.length, 0);
+    assert.strictEqual(fixture.detailNotesText.innerHTML, '');
   });
 
   it('keeps internal data filenames out of the loading message', async function() {
