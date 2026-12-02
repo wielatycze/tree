@@ -70,6 +70,7 @@ Generated files:
 | `nums.json` | Public display IDs |
 | `births.json` | Birth dates |
 | `deaths.json` | Death dates |
+| `notes.json` | Full person comments (field 89), preserving Unicode text and line breaks |
 
 Dates use compact arrays. Exact values are `[year, month, day]`; qualified values append a type (`1` approximate, `2` before, `3` after), and type `4` also appends the second `[year, month, day]` for a range.
 
@@ -90,6 +91,7 @@ The map uses locally vendored [Leaflet 1.9.4](https://leafletjs.com/reference-1.
 - `people-list.js` contains pure row creation, filtering, and sorting logic.
 - `people.js` owns directory-page DOM behavior and incremental rendering.
 - `export_places.py` exports the hierarchy and event-specific associations; validate it with `python -m unittest discover -s test -p '*_test.py'`.
+- `export_notes.py` exports the full UTF-8 comment from `ValuesStr.vblob`, falling back to `vstr` when necessary. The tree's bottom detail panel displays it as plain text and hides the section for people without notes.
 - `place-data.js` contains hierarchy traversal and deduplicated person grouping; `places.js` renders the place browser and batches person results.
 - `place-map.js` owns the shared map, marker selection, and view controls.
 

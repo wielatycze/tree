@@ -11,7 +11,7 @@
 const CONFIG = {
   homeId:   11083,      // default person on first load — change to suit
   dataDir:  'data/',
-  dataFiles: ['si', 'parents', 'children', 'marriages', 'places', 'nums', 'births', 'deaths'],
+  dataFiles: ['si', 'parents', 'children', 'marriages', 'places', 'nums', 'births', 'deaths', 'notes'],
 };
 
 // ── Layout constants ─────────────────────────────────────────
@@ -43,6 +43,7 @@ let PL; // places:       {person_id: "place name"}
 let NU; // nums:         {person_id: integer}
 let BI; // births:       {person_id: [y, m, d]}
 let DE; // deaths:       {person_id: [y, m, d]}
+let NOTES; // full person comments: {person_id: text}
 let PERSON_ROWS;
 let PERSON_CACHE;
 let DB_ID_BY_NUM;
@@ -145,7 +146,7 @@ async function loadData() {
     }));
     const results = Object.fromEntries(entries);
     ({ si: SI, parents: PA, children: CH, marriages: MA,
-       places: PL, nums: NU, births: BI, deaths: DE } = results);
+       places: PL, nums: NU, births: BI, deaths: DE, notes: NOTES } = results);
     buildDataIndexes();
     document.getElementById('loading').style.display = 'none';
     return true;
@@ -269,6 +270,7 @@ function buildPerson(id) {
     birth:      BI[personId] || null,
     death:      DE[personId] || null,
     place:      PL[personId] || null,
+    notes:      NOTES[personId] || '',
     num:        NU[personId] ?? null,
   };
   PERSON_CACHE.set(personId, person);
@@ -1257,6 +1259,10 @@ function showDetailPanel(person, node) {
     info.appendChild(typeof part === 'string' ? createTextElement('span', '', part) : part);
   });
 
+  const notes = document.getElementById('detail-notes');
+  notes.textContent = person.notes || '';
+  notes.hidden = !person.notes;
+
   const nav = document.getElementById('detail-nav');
   nav.innerHTML = '';
   if (currentComparison || person.id !== currentRootId) {
@@ -1277,6 +1283,7 @@ function showDetailPanel(person, node) {
   }
 
   document.getElementById('detail-panel').style.display = 'flex';
+  document.getElementById('detail-panel').scrollTop = 0;
 }
 
 // ── Navigation ───────────────────────────────────────────────

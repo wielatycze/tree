@@ -5,6 +5,7 @@ Run: python3 export.py
 """
 import sqlite3, json, os, sys
 from export_places import build_place_details
+from export_notes import build_person_notes
 
 DB_PATH = os.environ.get('DB_PATH', 'data/tree.sqlite3')
 OUT_DIR  = os.environ.get('OUT_DIR',  'data')
@@ -55,6 +56,10 @@ by_map = {r[0]: r[1] for r in cur.fetchall()}
 si = [[r[0], r[1], r[2] or '', r[3] or '', r[4] or '', r[5] or '', by_map.get(r[0], 0)]
       for r in rows]
 save('si', si)
+
+# Full person comments, keyed by person ID.
+print('Exporting notes...')
+save('notes', build_person_notes(conn))
 
 # ── Parents map ─────────────────────────────────────────────
 # {child_id: [father_id, mother_id]}

@@ -372,6 +372,8 @@ async function renderTreeFixture(
     treeCount: elementById('tree-count'),
     detailNav: elementById('detail-nav'),
     detailInfo: elementById('detail-info'),
+    detailNotes: elementById('detail-notes'),
+    detailPanel: elementById('detail-panel'),
     searchInput: elementById('search-input'),
     searchResults: elementById('search-results'),
     findPersonMatches: context.findPersonMatches,
@@ -925,6 +927,29 @@ describe('Descendant mode real render', function() {
     const detailPlace = fixture.detailInfo.children.find(child => child.className === 'detail-place');
     assert.strictEqual(detailPlace.textContent, person.place);
     assert.strictEqual(detailPlace.href, 'places.html?person=1467');
+  });
+
+  it('shows full person notes and clears them when selecting someone without notes', async function() {
+    const fixture = await renderTreeFixture(531);
+    const person = fixture.buildPerson(531);
+    assert.ok(person.notes.length > 150, 'full text must exceed the SQLite preview');
+    fixture.showDetailPanel(person, null);
+    assert.strictEqual(fixture.detailNotes.textContent, person.notes);
+    assert.strictEqual(fixture.detailNotes.hidden, false);
+    fixture.detailPanel.scrollTop = 200;
+    fixture.showDetailPanel({ ...person, notes: '' }, null);
+    assert.strictEqual(fixture.detailNotes.textContent, '');
+    assert.strictEqual(fixture.detailNotes.hidden, true);
+    assert.strictEqual(fixture.detailPanel.scrollTop, 0);
+  });
+
+  it('renders notes as text, preserving line breaks without interpreting markup', async function() {
+    const fixture = await renderTreeFixture(1);
+    const note = 'Першы радок\n\n<img src=x onerror=alert(1)>\nАпошні радок';
+    fixture.showDetailPanel({ ...fixture.buildPerson(1), notes: note }, null);
+    assert.strictEqual(fixture.detailNotes.textContent, note);
+    assert.strictEqual(fixture.detailNotes.children.length, 0);
+    assert.strictEqual(fixture.detailNotes.innerHTML, '');
   });
 
   it('keeps internal data filenames out of the loading message', async function() {

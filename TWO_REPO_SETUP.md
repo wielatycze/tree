@@ -43,6 +43,7 @@ Never publish:
 - `data/tree.sqlite3`
 - `export.py`
 - `export_places.py`
+- `export_notes.py`
 - `test/`
 - source maps (`*.map`)
 - `.git/` or `.github/` from the private repository

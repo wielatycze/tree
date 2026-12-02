@@ -653,7 +653,7 @@ svg.connectors {
   flex-wrap: wrap;
 }
 
-#detail-body { flex: 1; }
+#detail-body { flex: 1; min-width: 0; }
 
 #detail-name {
   font-size: 16px;
@@ -670,6 +670,14 @@ svg.connectors {
   text-underline-offset: 2px;
 }
 .detail-place:hover { color: #173c59; }
+#detail-notes {
+  margin-top: 8px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #444;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
 #detail-nav {
   display: flex;
   gap: 6px;
