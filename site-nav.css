@@ -4,8 +4,8 @@
   gap: 20px;
   min-height: 40px;
   padding: 0 20px;
-  border-bottom: 1px solid #d6dee6;
-  background: #f5f7f9;
+  border-bottom: 1px solid #dcd9d4;
+  background: #f1f0ed;
   font: 13px/1.4 system-ui, sans-serif;
 }
 
@@ -14,24 +14,24 @@
   align-items: center;
   padding: 9px 0 7px;
   border-bottom: 2px solid transparent;
-  color: #536171;
+  color: #6d6862;
   text-decoration: none;
   transition: color 120ms, border-color 120ms;
 }
 
 .site-nav a:hover {
-  color: #183f60;
-  border-bottom-color: #9db5c9;
+  color: #333;
+  border-bottom-color: #b5b0a8;
 }
 
 .site-nav [aria-current="page"] {
-  border-bottom-color: #245c88;
-  color: #183f60;
+  border-bottom-color: #6d6862;
+  color: #1a1a1a;
   font-weight: 650;
 }
 
 .site-nav a:focus-visible {
-  outline: 2px solid #245c88;
+  outline: 2px solid #6d6862;
   outline-offset: -2px;
 }
 

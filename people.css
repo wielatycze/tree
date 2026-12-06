@@ -31,11 +31,6 @@ body {
   background: #fff;
 }
 
-#people-toolbar h1 {
-  font-size: 15px;
-  font-weight: 650;
-}
-
 #people-count {
   margin-left: auto;
   color: #6d6862;
@@ -313,6 +308,5 @@ td.id-cell {
 
 @media (max-width: 640px) {
   #people-toolbar { padding: 7px 9px; }
-  #people-toolbar h1 { font-size: 14px; }
   #people-count { font-size: 11px; }
 }

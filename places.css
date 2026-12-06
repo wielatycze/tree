@@ -1,5 +1,5 @@
 *, *::before, *::after { box-sizing: border-box; }
-body { margin: 0; background: #f5f4f0; color: #1a1a1a; font: 13px/1.4 system-ui, sans-serif; }
+body { margin: 0; background: #fff; color: #1a1a1a; font: 13px/1.4 system-ui, sans-serif; }
 a { color: #345f81; text-underline-offset: 3px; }
 a:hover { color: #173c59; }
 button, input { font: inherit; }
