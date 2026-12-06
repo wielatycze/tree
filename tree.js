@@ -988,7 +988,7 @@ function renderTree(tree) {
         svg.appendChild(svgEl('line', {
           ...segmentAttributes(segment),
           class: 'pedigree-collapse-halo',
-          stroke: '#f5f4f0',
+          stroke: '#f5f5f5',
           'stroke-width': 6,
         }));
       });
@@ -1345,7 +1345,7 @@ function showPersonContextMenu(person, clientX, clientY) {
 
 function comparisonPathColor(edge) {
   const colors = ['#4a7fc1', '#a14f72'];
-  return edge.sources.length > 1 ? '#7557a6' : colors[edge.sources[0] || 0];
+  return edge.sources.length > 1 ? '#625d57' : colors[edge.sources[0] || 0];
 }
 
 function createComparisonPathElements(d, color, attributes = {}) {
@@ -1358,7 +1358,7 @@ function createComparisonPathElements(d, color, attributes = {}) {
   const halo = svgEl('path', {
     ...pathAttributes,
     class: 'comparison-path-halo',
-    stroke: '#f5f4f0',
+    stroke: '#f5f5f5',
     'stroke-width': 5,
   });
   const path = svgEl('path', {
