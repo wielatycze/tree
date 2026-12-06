@@ -91,9 +91,9 @@ describe('UI layout', function() {
     assert.doesNotMatch(html, /class="generation-guides-icon"/);
     assert.match(css, /\.tree-view-options-menu\s*\{/);
     assert.match(css, /\.node-relation\s*\{[\s\S]*?border-top:/);
-    assert.match(css, /\.node\.is-root\s*\{[\s\S]*?border:\s*2px solid #6d6964;[\s\S]*?background:\s*#fbfaf8;[\s\S]*?box-shadow:/);
-    assert.match(css, /\.generation-limit\s*\{[\s\S]*?border:\s*1px solid #d0cdc8;[\s\S]*?border-radius:\s*4px;[\s\S]*?overflow:\s*hidden;/);
-    assert.match(css, /\.generation-limit-btn\s*\{[\s\S]*?border-right:\s*1px solid #d0cdc8;/);
+    assert.match(css, /\.node\.is-root\s*\{[\s\S]*?border:\s*2px solid var\(--accent\);[\s\S]*?background:\s*var\(--matched\);[\s\S]*?box-shadow:/);
+    assert.match(css, /\.generation-limit\s*\{[\s\S]*?border:\s*1px solid var\(--border\);[\s\S]*?border-radius:\s*4px;[\s\S]*?overflow:\s*hidden;/);
+    assert.match(css, /\.generation-limit-btn\s*\{[\s\S]*?border-right:\s*1px solid var\(--border\);/);
     assert.match(css, /\.tree-generation-band\s*\{/);
     assert.match(css, /\.tree-generation-label\s*\{/);
   });

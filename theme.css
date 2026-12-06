@@ -1,0 +1,22 @@
+/* Shared palette and typography from the sibling agg project. */
+:root {
+  --bg: #f1f3ef;
+  --surface: #ffffff;
+  --surface2: #f7f8f5;
+  --table-head-bg: #dce1d9;
+  --border: #d5ddd1;
+  --text: #26302a;
+  --text-mid: #526052;
+  --text-faint: #727d70;
+  --accent: #4f6b52;
+  --accent-dark: #3b523e;
+  --matched: #e0eadb;
+  --matched-hov: #d2e0cc;
+  --shadow-sm: 0 1px 4px rgba(0,0,0,0.04);
+  --font: 'Inter', 'Segoe UI', system-ui, sans-serif;
+}
+
+:where(a, button, input, summary):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
